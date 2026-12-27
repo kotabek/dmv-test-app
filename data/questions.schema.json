@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/dmv-test-app/questions.schema.json",
+  "title": "California M1/M2 question bank",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "bankVersion",
+    "jurisdiction",
+    "passingScorePercent",
+    "categories",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 2
+    },
+    "bankVersion": {
+      "type": "string",
+      "description": "Content version. Bump whenever any question changes; the app uses it to decide whether to re-seed.",
+      "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "const": "US-CA"
+    },
+    "license": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "description": "BCP-47 tag."
+    },
+    "generatedOn": {
+      "type": "string",
+      "format": "date"
+    },
+    "passingScorePercent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "handbook"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "handbook": {
+            "enum": [
+              "DL665",
+              "DL600"
+            ],
+            "description": "Which source handbook this category's questions come from."
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "handbooks": {
+      "type": "array",
+      "description": "The source documents the bank draws on, with their licensing terms.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "edition",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "DL665",
+              "DL600"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "licensing": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "handbook",
+        "difficulty",
+        "style",
+        "question",
+        "options",
+        "correctIndex",
+        "explanation",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^CA-MC-[0-9]{4}$",
+          "description": "Stable across bank versions. Never reuse an id for different content."
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 5
+        },
+        "options": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "correctIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0-based index into options. MUST be < options.length."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 10
+        },
+        "handbookRef": {
+          "type": "object",
+          "required": [
+            "section"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "section": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "dmv_sample_test",
+                "handbook_derived"
+              ]
+            },
+            "ref": {
+              "type": "string"
+            }
+          }
+        },
+        "handbook": {
+          "enum": [
+            "DL665",
+            "DL600"
+          ],
+          "description": "DL665 = Motorcycle Handbook, DL600 = Driver's Handbook. MUST equal the handbook of this question's category."
+        },
+        "style": {
+          "enum": [
+            "direct",
+            "negative",
+            "scenario",
+            "tricky"
+          ],
+          "description": "direct = plain recall; negative = which is NOT/never/except; scenario = a situation to reason about; tricky = near-miss distractors that punish half-knowledge."
+        }
+      }
+    }
+  }
+}
