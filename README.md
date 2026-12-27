@@ -19,8 +19,42 @@ nothing stops another platform consuming it — but the specs in `docs/` are
 Android specs, not cross-platform ones, and should not be read as a general
 design.
 
-**This repository contains no app code.** It is the content and the
-specification that an implementing agent builds the app from.
+## Status
+
+The Android app is **partly built**: milestones M1-M3 of
+[`docs/ANDROID_APP_SPEC.md`](docs/ANDROID_APP_SPEC.md) §7 are implemented and the
+debug APK builds green.
+
+| Milestone | What it covers | Status |
+|---|---|---|
+| M1 Skeleton | Project, Hilt, Material 3 theme, navigation | Done |
+| M2 Data | Room schema, asset seeding, scope-aware queries | Done |
+| M3 Practice loop | Practice by topic, immediate feedback, review queue | Done |
+| M4 Exam loop | Mock exam, resume, results, attempt persistence | Not started |
+| M5 Progress | Readiness, mastery dashboard, statistics | Partial (mastery and review done; stats screen not) |
+| M6 Polish | Browse/flashcards, accessibility pass, release config | Not started |
+
+Mock exams, Browse and Statistics are reachable in the app but show a
+"not built yet" screen.
+
+## Building
+
+```sh
+./gradlew assembleDebug          # APK at app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest      # 27 JVM tests
+./gradlew lintDebug              # 0 errors
+./gradlew installDebug           # to a connected device
+python3 tools/validate_questions.py
+```
+
+Requires JDK 17+ and an Android SDK with platform 36. `app/build.gradle.kts`
+copies `data/questions.json` into the app's assets at build time, so the bundled
+bank and the repository bank cannot drift — there is no committed duplicate.
+
+The instrumented test `app/src/androidTest/.../BankSeedingTest.kt` proves the
+milestone-2 exit criteria on a real device (1,021 questions seed; a `DL665`
+query returns exactly 480; a motorcycle set contains no `DL600` question). Run it
+with `./gradlew connectedDebugAndroidTest`.
 
 ## What's here
 
@@ -34,6 +68,7 @@ specification that an implementing agent builds the app from.
 | [`docs/SOURCES.md`](docs/SOURCES.md) | Provenance, how answer keys were verified, known gaps |
 | [`tools/validate_questions.py`](tools/validate_questions.py) | Checks the bank (bad answer indices, duplicates, orphan categories, handbook/style mismatches) |
 | [`tools/render_questions_md.py`](tools/render_questions_md.py) | Regenerates `docs/QUESTIONS.md` from the JSON |
+| `app/`, `gradle/`, `settings.gradle.kts` | The Android app itself (Kotlin, Compose, Room, Hilt) |
 
 ## The question bank
 

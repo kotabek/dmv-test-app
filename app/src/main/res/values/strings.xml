@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CA Moto Test Prep</string>
+
+    <!-- Home -->
+    <string name="readiness_title">Readiness</string>
+    <string name="readiness_zero">Take a mock exam to see where you stand</string>
+    <plurals name="readiness_based_on">
+        <item quantity="one">Based on %1$d exam</item>
+        <item quantity="other">Based on %1$d exams</item>
+    </plurals>
+    <string name="readiness_based_on_last5">Average of your last 5 mock exams</string>
+    <string name="verdict_keep_studying">Keep studying</string>
+    <string name="verdict_almost">Almost there</string>
+    <string name="verdict_passing">You\'re testing at passing level</string>
+    <string name="action_start_exam">Start mock exam</string>
+    <string name="action_practice">Practice by topic</string>
+    <string name="action_review">Review my mistakes</string>
+    <string name="action_browse">Browse all questions</string>
+    <string name="action_stats">Statistics</string>
+    <string name="action_settings">Settings</string>
+    <string name="coverage_row">Seen %1$d / %2$d questions · %3$d mastered</string>
+    <string name="streak_chip">%1$d day streak</string>
+    <string name="streak_chip_none">No streak yet</string>
+    <string name="scope_chip_motorcycle">Motorcycle only</string>
+    <string name="scope_chip_both">Motorcycle + car</string>
+
+    <!-- Practice -->
+    <string name="practice_title">Practice by topic</string>
+    <string name="practice_all_topics">All topics</string>
+    <string name="practice_weak_topics">My weak topics</string>
+    <string name="practice_weak_topics_desc">The three topics you have mastered least</string>
+    <string name="practice_all_topics_desc">Draw from everything in your study scope</string>
+    <string name="practice_length">Session length</string>
+    <string name="practice_length_all">All</string>
+    <string name="practice_style">Question style</string>
+    <string name="style_all">All</string>
+    <string name="style_basics">Just the basics</string>
+    <string name="style_tricky">Tricky ones</string>
+    <string name="style_tricky_hint" formatted="false">Negative, scenario and trap questions — the ones that separate 78% from 84%</string>
+    <string name="practice_mastery">%1$d / %2$d mastered</string>
+    <string name="practice_empty">No questions match that filter.</string>
+
+    <!-- Session (practice / review) -->
+    <string name="session_progress">Question %1$d of %2$d</string>
+    <string name="session_next">Next</string>
+    <string name="session_finish">Finish</string>
+    <string name="session_correct">Correct</string>
+    <string name="session_incorrect">Not quite</string>
+    <string name="session_correct_answer">Correct answer: %1$s</string>
+    <string name="session_reference">%1$s · %2$s p.%3$d</string>
+    <string name="session_reference_nopage">%1$s · %2$s</string>
+    <string name="session_quit">Quit</string>
+    <string name="session_quit_title">End this session?</string>
+    <string name="session_quit_body">Answers you have already given are saved. The rest of the session is discarded.</string>
+    <string name="session_quit_confirm">End session</string>
+    <string name="session_quit_cancel">Keep going</string>
+    <string name="session_summary_title">Session complete</string>
+    <string name="session_summary_score">%1$d of %2$d correct</string>
+    <string name="session_summary_again">Practice again</string>
+    <string name="session_summary_done">Done</string>
+    <string name="cd_correct">Correct</string>
+    <string name="cd_your_wrong_answer">Your answer, incorrect</string>
+
+    <!-- Review -->
+    <string name="review_title">Review my mistakes</string>
+    <string name="review_empty_title">Nothing to review</string>
+    <string name="review_empty_body">Every question you have missed has been answered correctly three times in a row. Take a mock exam to find new weak spots.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_study">Study</string>
+    <string name="settings_scope">Study scope</string>
+    <string name="settings_scope_motorcycle_desc">Motorcycle Handbook only — you already hold a California Class C license</string>
+    <string name="settings_scope_both_desc">Motorcycle + Driver\'s Handbook — you sit both knowledge tests</string>
+    <string name="settings_exam">Mock exams</string>
+    <string name="settings_exam_length">Exam length</string>
+    <string name="settings_pass_mark">Pass mark</string>
+    <string name="settings_pass_mark_value">%1$d%%</string>
+    <string name="settings_shuffle">Shuffle answer options</string>
+    <string name="settings_shuffle_desc">Off uses the order the question bank stores</string>
+    <string name="settings_timer">Show timer in exams</string>
+    <string name="settings_timer_desc">Counts up. Never auto-submits.</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_dynamic_color_desc">Material You, Android 12 and later</string>
+    <string name="settings_haptics">Haptics on answer</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_reset">Reset progress</string>
+    <string name="settings_reset_desc">Clears every answer, statistic and exam. The question bank stays.</string>
+    <string name="settings_reset_title">Reset all progress?</string>
+    <string name="settings_reset_body">This deletes every answer, mastery record and exam attempt on this device. It cannot be undone. Type RESET to confirm.</string>
+    <string name="settings_reset_keyword">RESET</string>
+    <string name="settings_reset_confirm">Reset</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_back">Back</string>
+
+    <!-- About -->
+    <string name="settings_about">About</string>
+    <string name="about_title">About</string>
+    <string name="about_bank">Question bank %1$s · %2$d questions</string>
+    <string name="about_bank_split">%1$d from the Motorcycle Handbook · %2$d from the Driver\'s Handbook</string>
+    <string name="about_official">%1$d questions are reproduced from DMV\'s own published sample tests.</string>
+    <string name="about_exam_note" formatted="false">Mock exams use 25 questions and an 80% pass mark. DMV publishes the 80% score but not the question count.</string>
+    <string name="about_offline">This app makes no network requests and has no internet permission. No data leaves your device.</string>
+    <string name="about_sources">Sources</string>
+    <string name="about_dl665">California Motorcycle Handbook (DL 665, Rev. 2/2024)</string>
+    <string name="about_dl600">California Driver\'s Handbook (DL 600, Rev. 6/2025)</string>
+    <string name="about_attribution">California Driver\'s Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0.</string>
+    <string name="about_disclaimer">Unofficial study aid. Not affiliated with, endorsed by, or produced by the California Department of Motor Vehicles. Questions are based on the California Motorcycle Handbook (DL 665, Rev. 2/2024) and the California Driver\'s Handbook (DL 600, Rev. 6/2025), licensed under CC BY-NC 4.0, and on DMV\'s published sample tests. Always check dmv.ca.gov for current requirements.</string>
+    <string name="about_version">App version %1$s</string>
+
+    <!-- Badges -->
+    <string name="badge_official">DMV official</string>
+    <string name="badge_dl665">Motorcycle</string>
+    <string name="badge_dl600">Car</string>
+    <string name="badge_style_negative">Negative</string>
+    <string name="badge_style_scenario">Scenario</string>
+    <string name="badge_style_tricky">Tricky</string>
+
+    <!-- Not yet built -->
+    <string name="soon_title">Not built yet</string>
+    <string name="soon_exam">Mock exams arrive in milestone 4. The question bank, scoping and the practice loop are already live — start with Practice by topic.</string>
+    <string name="soon_browse">Browsing and flashcards arrive in milestone 6.</string>
+    <string name="soon_stats">Statistics arrive in milestone 5.</string>
+
+    <!-- Loading -->
+    <string name="loading_bank">Preparing your question bank…</string>
+</resources>
